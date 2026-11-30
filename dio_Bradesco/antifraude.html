@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Análise antifraude | Banco Digital</title>
+  <style>
+    :root {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #172b4d;
+      background: #f2f6fa;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px max(24px, calc((100% - 1080px) / 2));
+      color: #fff;
+      background: #102a43;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      color: #102a43;
+      background: #69e0bd;
+    }
+
+    .topbar-label {
+      color: #c8d6e5;
+      font-size: 0.9rem;
+    }
+
+    main {
+      width: min(100% - 32px, 1080px);
+      margin: 48px auto;
+    }
+
+    .intro {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #176b70;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+    }
+
+    .intro p:last-child {
+      margin: 0;
+      color: #627d98;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 26px;
+      border: 1px solid #e3eaf1;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgb(16 42 67 / 6%);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .panel-description {
+      margin: 0 0 22px;
+      color: #627d98;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #cbd6e2;
+      border-radius: 9px;
+      color: #172b4d;
+      background: #fff;
+    }
+
+    .field input {
+      min-height: 48px;
+    }
+
+    .field textarea {
+      min-height: 112px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    button:focus-visible {
+      outline: 3px solid #69e0bd;
+      outline-offset: 2px;
+    }
+
+    .hint {
+      margin: -10px 0 18px;
+      color: #829ab1;
+      font-size: 0.8rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .button {
+      min-height: 46px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .button-primary {
+      flex: 1;
+      color: #102a43;
+      background: #69e0bd;
+    }
+
+    .button-primary:hover {
+      background: #4fd3ad;
+    }
+
+    .button-secondary {
+      color: #334e68;
+      background: #edf2f7;
+    }
+
+    .button-secondary:hover {
+      background: #e3eaf1;
+    }
+
+    .feedback {
+      min-height: 22px;
+      margin: 14px 0 0;
+      color: #b42318;
+      font-size: 0.9rem;
+    }
+
+    .result-panel[hidden] {
+      display: none;
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 18px 0;
+      padding: 18px;
+      border-radius: 12px;
+      background: #edf2f7;
+    }
+
+    .result-banner[data-status="LIBERAR"] {
+      color: #126344;
+      background: #e7f7ef;
+    }
+
+    .result-banner[data-status="REVISAR"] {
+      color: #805b00;
+      background: #fff7df;
+    }
+
+    .result-banner[data-status="BLOQUEAR"] {
+      color: #a4261d;
+      background: #fff0ef;
+    }
+
+    .result-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.8rem;
+    }
+
+    .result-status {
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .result-icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .summary {
+      margin: 0 0 20px;
+      color: #486581;
+    }
+
+    .analysis-title {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+    }
+
+    .analysis-list {
+      display: grid;
+      gap: 10px;
+      max-height: 280px;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      list-style: none;
+    }
+
+    .analysis-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid #edf1f5;
+      border-radius: 9px;
+    }
+
+    .analysis-code {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .analysis-reason {
+      color: #627d98;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+
+    .analysis-item[data-suspicious="true"] {
+      border-color: #f3c7c3;
+      background: #fff8f7;
+    }
+
+    .analysis-item[data-suspicious="false"] .analysis-reason {
+      color: #16835d;
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        padding: 14px 18px;
+      }
+
+      .topbar-label {
+        font-size: 0.8rem;
+      }
+
+      main {
+        margin: 32px auto;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>Banco Digital</span>
+    </div>
+    <span class="topbar-label">Central antifraude</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Segurança de operações</p>
+      <h1 id="page-title">Análise de risco</h1>
+      <p>Revise os códigos recebidos e confira a recomendação para a conta.</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Nova verificação</h2>
+        <p class="panel-description">Informe a quantidade de códigos e cole a sequência para analisar.</p>
+
+        <form id="analysis-form" novalidate>
+          <div class="field">
+            <label for="quantity">Quantidade de operações</label>
+            <input id="quantity" name="quantity" type="number" min="0" step="1" value="4" required>
+          </div>
+
+          <div class="field">
+            <label for="codes">Códigos das operações</label>
+            <textarea id="codes" name="codes" placeholder="Ex.: 1 2 3 5" aria-describedby="codes-hint">1 2 3 5</textarea>
+          </div>
+          <p class="hint" id="codes-hint">Separe os números por espaços ou quebras de linha.</p>
+
+          <div class="actions">
+            <button class="button button-primary" type="submit">Analisar operações</button>
+            <button class="button button-secondary" id="clear-button" type="button">Limpar</button>
+          </div>
+          <p class="feedback" id="feedback" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel result-panel" id="result-panel" aria-labelledby="result-heading" aria-live="polite" hidden>
+        <h2 id="result-heading">Resultado da análise</h2>
+        <div class="result-banner" id="result-banner">
+          <div>
+            <span class="result-label">Recomendação</span>
+            <strong class="result-status" id="result-status"></strong>
+          </div>
+          <span class="result-icon" id="result-icon" aria-hidden="true"></span>
+        </div>
+        <p class="summary" id="summary"></p>
+        <h3 class="analysis-title">Detalhes dos códigos</h3>
+        <ul class="analysis-list" id="analysis-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const form = document.querySelector("#analysis-form");
+    const quantityInput = document.querySelector("#quantity");
+    const codesInput = document.querySelector("#codes");
+    const feedback = document.querySelector("#feedback");
+    const resultPanel = document.querySelector("#result-panel");
+    const resultBanner = document.querySelector("#result-banner");
+    const resultStatus = document.querySelector("#result-status");
+    const resultIcon = document.querySelector("#result-icon");
+    const summary = document.querySelector("#summary");
+    const analysisList = document.querySelector("#analysis-list");
+    const clearButton = document.querySelector("#clear-button");
+
+    function showFeedback(text) {
+      feedback.textContent = text;
+      resultPanel.hidden = true;
+    }
+
+    function addAnalysisItem(code, reasons) {
+      const item = document.createElement("li");
+      item.className = "analysis-item";
+      item.dataset.suspicious = String(reasons.length > 0);
+
+      const codeLabel = document.createElement("span");
+      codeLabel.className = "analysis-code";
+      codeLabel.textContent = code.toString();
+
+      const reasonLabel = document.createElement("span");
+      reasonLabel.className = "analysis-reason";
+      reasonLabel.textContent = reasons.length > 0 ? reasons.join(" · ") : "Regular";
+
+      item.append(codeLabel, reasonLabel);
+      analysisList.append(item);
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      feedback.textContent = "";
+      resultPanel.hidden = true;
+
+      const quantity = Number(quantityInput.value);
+      if (!Number.isSafeInteger(quantity) || quantity < 0) {
+        showFeedback("Informe uma quantidade inteira igual ou maior que zero.");
+        quantityInput.focus();
+        return;
+      }
+
+      const tokens = codesInput.value.trim().split(/\s+/).filter(Boolean);
+      if (tokens.length !== quantity) {
+        showFeedback(`A quantidade informada é ${quantity}, mas foram encontrados ${tokens.length} códigos.`);
+        codesInput.focus();
+        return;
+      }
+
+      if (tokens.some((token) => !/^[+-]?\d+$/.test(token))) {
+        showFeedback("Use apenas códigos inteiros separados por espaços ou quebras de linha.");
+        codesInput.focus();
+        return;
+      }
+
+      const codes = tokens.map((token) => BigInt(token));
+      const suspiciousCount = codes.filter((code) => code < 0n || code % 7n === 0n).length;
+      const status = suspiciousCount === 0
+        ? "LIBERAR"
+        : suspiciousCount <= 2
+          ? "REVISAR"
+          : "BLOQUEAR";
+      const statusDetails = {
+        LIBERAR: { icon: "✓", detail: "Nenhuma operação suspeita identificada." },
+        REVISAR: { icon: "!", detail: "Há operações que precisam de uma revisão manual." },
+        BLOQUEAR: { icon: "×", detail: "Muitas operações suspeitas foram identificadas." }
+      };
+
+      resultStatus.textContent = status;
+      resultBanner.dataset.status = status;
+      resultIcon.textContent = statusDetails[status].icon;
+      summary.textContent = `${suspiciousCount} de ${quantity} operações suspeitas. ${statusDetails[status].detail}`;
+      analysisList.replaceChildren();
+
+      codes.forEach((code) => {
+        const reasons = [];
+        if (code < 0n) {
+          reasons.push("Código negativo");
+        }
+        if (code % 7n === 0n) {
+          reasons.push("Múltiplo de 7");
+        }
+        addAnalysisItem(code, reasons);
+      });
+
+      resultPanel.hidden = false;
+    });
+
+    clearButton.addEventListener("click", () => {
+      quantityInput.value = "";
+      codesInput.value = "";
+      feedback.textContent = "";
+      analysisList.replaceChildren();
+      resultPanel.hidden = true;
+      quantityInput.focus();
+    });
+  </script>
+</body>
+</html>
