@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Caixa eletrônico | Banco Digital</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #172b4d;
+      background: #f2f6fa;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px max(24px, calc((100% - 1080px) / 2));
+      color: #fff;
+      background: #102a43;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      color: #102a43;
+      background: #69e0bd;
+    }
+
+    .secure-label {
+      color: #c8d6e5;
+      font-size: 0.9rem;
+    }
+
+    main {
+      width: min(100% - 32px, 1080px);
+      margin: 48px auto;
+    }
+
+    .intro {
+      margin-bottom: 28px;
+    }
+
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+    }
+
+    .intro p {
+      margin: 0;
+      color: #627d98;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 26px;
+      border: 1px solid #e3eaf1;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgb(16 42 67 / 6%);
+    }
+
+    .balance-card {
+      margin-bottom: 24px;
+      padding: 22px;
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(130deg, #102a43, #176b70);
+    }
+
+    .balance-label {
+      color: #d3e6e8;
+      font-size: 0.9rem;
+    }
+
+    .balance-value {
+      display: block;
+      margin-top: 8px;
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 1.15rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 13px;
+      border: 1px solid #cbd6e2;
+      border-radius: 9px;
+      color: #172b4d;
+      background: #fff;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    button:focus-visible {
+      outline: 3px solid #69e0bd;
+      outline-offset: 2px;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 9px;
+      color: #102a43;
+      background: #69e0bd;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-button:hover {
+      background: #4fd3ad;
+    }
+
+    .submit-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .restart-button {
+      min-height: 42px;
+      margin-top: 8px;
+      padding: 0 14px;
+      border: 1px solid #cbd6e2;
+      border-radius: 9px;
+      color: #172b4d;
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .message {
+      min-height: 24px;
+      margin: 14px 0 0;
+      color: #176b70;
+      font-size: 0.9rem;
+    }
+
+    .message[data-type="error"] {
+      color: #b42318;
+    }
+
+    .history-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .history-heading span {
+      color: #829ab1;
+      font-size: 0.8rem;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .history-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .history-kind {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .history-time {
+      color: #829ab1;
+      font-size: 0.8rem;
+    }
+
+    .history-amount {
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .history-amount[data-type="deposit"] {
+      color: #16835d;
+    }
+
+    .history-amount[data-type="withdrawal"] {
+      color: #b42318;
+    }
+
+    .empty-history {
+      margin: 0;
+      padding: 18px 0;
+      color: #829ab1;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        padding: 14px 18px;
+      }
+
+      .secure-label {
+        font-size: 0.8rem;
+      }
+
+      main {
+        margin: 32px auto;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>Banco Digital</span>
+    </div>
+    <span class="secure-label">Caixa eletrônico</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Olá! O que você deseja fazer?</h1>
+      <p>Consulte seu saldo e registre uma operação na sua conta.</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="operation-title">
+        <div class="balance-card" aria-live="polite">
+          <span class="balance-label">Saldo disponível</span>
+          <output class="balance-value" id="balance">R$ 0</output>
+        </div>
+
+        <h2 id="operation-title">Nova operação</h2>
+        <form id="operation-form">
+          <div class="field">
+            <label for="operation">Tipo de operação</label>
+            <select id="operation" name="operation">
+              <option value="deposit">Depósito</option>
+              <option value="withdrawal">Saque</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="amount">Valor (R$)</label>
+            <input id="amount" name="amount" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 50" required>
+          </div>
+          <button class="submit-button" type="submit">Confirmar operação</button>
+          <p class="message" id="message" role="status" aria-live="polite"></p>
+          <button class="restart-button" id="restart" type="button" hidden>Iniciar nova sessão</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="history-title">
+        <div class="history-heading">
+          <h2 id="history-title">Últimas operações</h2>
+          <span id="operation-count">0 operações</span>
+        </div>
+        <ul class="history-list" id="history" aria-live="polite">
+          <li class="empty-history" id="empty-history">Suas operações aparecerão aqui.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const balanceOutput = document.querySelector("#balance");
+    const form = document.querySelector("#operation-form");
+    const operationInput = document.querySelector("#operation");
+    const amountInput = document.querySelector("#amount");
+    const message = document.querySelector("#message");
+    const restartButton = document.querySelector("#restart");
+    const historyList = document.querySelector("#history");
+    const operationCount = document.querySelector("#operation-count");
+    const emptyHistory = document.querySelector("#empty-history");
+    const currency = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      maximumFractionDigits: 0
+    });
+
+    let balance = 0;
+    let operationTotal = 0;
+
+    function updateBalance() {
+      balanceOutput.textContent = currency.format(balance);
+    }
+
+    function addToHistory(type, amount, description) {
+      emptyHistory?.remove();
+
+      const item = document.createElement("li");
+      item.className = "history-item";
+
+      const details = document.createElement("span");
+      const title = document.createElement("span");
+      title.className = "history-kind";
+      title.textContent = description;
+
+      const time = document.createElement("span");
+      time.className = "history-time";
+      time.textContent = new Intl.DateTimeFormat("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date());
+      details.append(title, time);
+
+      const value = document.createElement("span");
+      value.className = "history-amount";
+      value.dataset.type = type;
+      value.textContent = `${type === "deposit" ? "+" : "-"} ${currency.format(amount)}`;
+
+      item.append(details, value);
+      historyList.prepend(item);
+      operationTotal += 1;
+      operationCount.textContent = `${operationTotal} ${operationTotal === 1 ? "operação" : "operações"}`;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const amount = Number(amountInput.value);
+      const type = operationInput.value;
+      message.dataset.type = "";
+
+      if (!Number.isInteger(amount) || amount < 0) {
+        message.dataset.type = "error";
+        message.textContent = "Informe um valor inteiro igual ou maior que zero.";
+        return;
+      }
+
+      if (amount === 0) {
+        message.textContent = "Valor zero: operação inválida e ignorada.";
+        amountInput.value = "";
+        return;
+      }
+
+      if (type === "withdrawal" && amount > balance) {
+        message.dataset.type = "error";
+        message.textContent = "saldo insuficiente";
+        addToHistory(type, amount, "Saque recusado");
+        operationInput.disabled = true;
+        amountInput.disabled = true;
+        form.querySelector('button[type="submit"]').disabled = true;
+        restartButton.hidden = false;
+        return;
+      }
+
+      balance += type === "deposit" ? amount : -amount;
+      updateBalance();
+      addToHistory(type, amount, type === "deposit" ? "Depósito" : "Saque");
+      message.textContent = `${type === "deposit" ? "Depósito" : "Saque"} realizado com sucesso.`;
+      amountInput.value = "";
+      amountInput.focus();
+    });
+
+    restartButton.addEventListener("click", () => {
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>
