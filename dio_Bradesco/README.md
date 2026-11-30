@@ -1,41 +1,37 @@
-# 🏦 Auditoria Bancária e Simulador de Caixa Eletrônico
+# 🏦 Desafios Bancários em Python e Simuladores Web — DIO / Bradesco
 
-Solução desenvolvida para o desafio de código **"Auditoria Bancária com Condicionais e Laços em Python"** (Bootcamp DIO / Bradesco), acompanhada de uma evolução prática para interface web interativa.
+Soluções desenvolvidas para os desafios de código do bootcamp **Bradesco - Agentes de IA do Zero a Prática** (DIO), acompanhadas de interfaces web interativas criadas para consolidar os conceitos na prática.
 
-## 📋 Sobre o Desafio
+## 📋 Desafios Implementados
 
-O objetivo original consiste em processar uma sequência de $N$ operações bancárias realizadas em um caixa eletrônico a partir de um saldo inicial igual a `0`:
-* **Valores positivos:** representam depósitos e são somados ao saldo.
-* **Valores negativos:** representam saques e são subtraídos do saldo.
-* **Valor zero (`0`):** operação inválida, deve ser ignorada sem alterar o saldo.
-* **Regra de interrupção:** caso qualquer saque deixe o saldo negativo, o processamento é encerrado imediatamente com a mensagem `saldo insuficiente`. Caso contrário, exibe `saldo X` ao final.
+### 1. Auditoria Bancária com Condicionais e Laços (`Python`)
+Processa uma sequência de $N$ operações em um caixa eletrônico a partir de saldo inicial `0`:
+* Valores positivos somam ao saldo (depósitos); valores negativos subtraem (saques); `0` é ignorado (`continue`).
+* Se um saque deixar o saldo negativo, encerra imediatamente (`break`) e exibe `saldo insuficiente`. Caso contrário, exibe `saldo X` ao final.
+
+### 2. Antifraude Bancário com Condicionais e Laços (`Python`)
+Avalia até `N` códigos inteiros (`codigos[:n]`) para classificar a liberação de cartão virtual:
+* Um código é suspeito se for negativo (`codigo < 0`) ou múltiplo de 7 (`codigo % 7 == 0`), contando apenas uma vez por código mesmo quando ambos os critérios se aplicam.
+* Classificação final: `0` suspeitas → `LIBERAR`; `1` a `2` suspeitas → `REVISAR`; `3` ou mais suspeitas → `BLOQUEAR`.
 
 ---
 
-## 🚀 Evolução do Projeto
+## 🌐 Evoluções Web Interativas (`HTML`, `CSS` e `JavaScript`)
 
-### 1. Solução Original (`Python`)
-Implementação focada em lógica de programação, controle de fluxo e eficiência:
-* Uso de laço `for` para iterar exatamente sobre a quantidade $N$ de operações informadas.
-* Uso da instrução `continue` para ignorar operações nulas (`0`).
-* Uso de flag booleana (`saldo_insuficiente`) combinada com `break` para interromper a leitura assim que o saldo fica negativo.
-
-### 2. Interface Web Interativa (`HTML`, `CSS` e `JavaScript`)
-Para expandir o aprendizado e simular um ambiente real de internet banking/ATM, a mesma regra de negócio foi adaptada para uma aplicação front-end:
-* **Regras de Negócio Preservadas:** ignora entradas iguais a `0` com feedback visual e bloqueia a sessão imediatamente em caso de tentativa de saque acima do saldo disponível (`saldo insuficiente`), exigindo o reinício da sessão.
-* **Interface e Acessibilidade:** layout responsivo, uso de atributos ARIA (`aria-live`, `role="status"`), formatação monetária via `Intl.NumberFormat` (`pt-BR`) e histórico dinâmico de transações com registro de horário.
+* **Caixa eletrônico (`Banco Digital`):** adapta a lógica de depósitos, saques, valor zero e bloqueio imediato por saldo insuficiente com histórico de operações e formatação `pt-BR`.
+* **Central antifraude (`Análise de risco`):** valida quantidade e sequência de códigos, calcula a recomendação (`LIBERAR`, `REVISAR` ou `BLOQUEAR`) e exibe o diagnóstico individual de cada código.
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-* **Python 3:** Lógica algorítmica, estruturas condicionais e laços de repetição.
-* **HTML5 & CSS3:** Estrutura semântica, CSS Grid, variáveis CSS e design responsivo.
-* **JavaScript (ES6+):** Manipulação do DOM, validação de formulários e controle de estado da sessão.
+* **Python 3:** condicionais, laços de repetição, controle de fluxo (`continue` e `break`) e fatiamento de listas.
+* **HTML5 & CSS3:** layout responsivo com Grid, variáveis CSS e atributos de acessibilidade (`ARIA`).
+* **JavaScript (ES6+):** manipulação do DOM, validação de entradas, `Intl.NumberFormat` e `BigInt`.
 
 ---
 
 ## 💻 Como Executar
 
-* **Versão Python:** Execute o arquivo `.py` no terminal (`python nome_do_arquivo.py`) e insira a quantidade de operações seguida dos respectivos valores.
-* **Versão Web:** Abra o arquivo `.html` diretamente em qualquer navegador moderno.
+* **Scripts Python:** execute os arquivos `.py` via terminal (`python arquivo.py`) e informe as entradas conforme o enunciado de cada desafio.
+* **Aplicações Web:** abra os arquivos `.html` diretamente em um navegador moderno.
