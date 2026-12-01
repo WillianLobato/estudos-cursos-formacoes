@@ -183,3 +183,60 @@ Use a round()função para arredondar final_billpara duas casas decimais e atrib
 
 Em seguida, use print()para exibir a string Each person pays:seguida de um espaço e sua each_paysvariável. Não formate o número desta vez.
 """
+running_total = 0
+
+num_of_friends = 4
+
+appetizers = 37.89
+main_courses = 57.34
+desserts = 39.39
+drinks = 64.11
+
+running_total += appetizers + main_courses + desserts + drinks
+print(f"Total bill so far: {running_total:.2f}")
+
+tip = running_total * 0.25
+print(f"Tip amount: {tip:.2f}")
+
+running_total += tip
+print(f"Total with tip: {running_total:.2f}")
+
+final_bill = running_total / num_of_friends
+print(f"Bill per person: {final_bill:.2f}")
+
+each_pays = round(final_bill, 2)
+print(f"Each person pays: {each_pays}")
+
+"""
+Etapa 10
+Observe que each_paysfoi impresso como 62.1em vez de 62.10. Isso ocorre porque round()retorna um número de ponto flutuante, e o Python não imprime zeros à direita para números de ponto flutuante.
+
+É aqui que a formatação de números ajuda. round()Ela fornece um número com o qual você pode continuar calculando, e o :.2fespecificador de formato controla como esse número é exibido.
+
+Atualize sua última print()chamada para que ela use uma f-string para exibir o valor, Each person pays:seguida de um espaço e each_paysformatada com duas casas decimais.
+
+Com isso, a oficina de divisão de contas está concluída.
+"""
+running_total = 0
+
+num_of_friends = 4
+
+appetizers = 37.89
+main_courses = 57.34
+desserts = 39.39
+drinks = 64.11
+
+running_total += appetizers + main_courses + desserts + drinks
+print(f"Total bill so far: {running_total:.2f}")
+
+tip = running_total * 0.25
+print(f"Tip amount: {tip:.2f}")
+
+running_total += tip
+print(f"Total with tip: {running_total:.2f}")
+
+final_bill = running_total / num_of_friends
+print(f"Bill per person: {final_bill:.2f}")
+
+each_pays = round(final_bill, 2)
+print(f"Each person pays: {each_pays:.2f}")
