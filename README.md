@@ -21,9 +21,10 @@ Clique nas pastas abaixo para explorar os códigos e desafios desenvolvidos em c
 | Plataforma / Instituição | Trilha / Programa | Principais Tecnologias e Tópicos |
 | :--- | :--- | :--- |
 | 📁 **[DIO](./dio)** | Formações & Bootcamps (Python, Lógica, IA, Blip) | `Python`, `Lógica de Programação`, `IA Generativa`, `Git/GitHub` |
+| 📁 **[DIO — Bradesco](./dio_Bradesco)** | Bootcamp Bradesco - Agentes de IA do Zero a Prática | `Python`, `Condicionais e Laços`, `HTML/CSS/JS`, `Simuladores Web` |
 | 📁 **[Santander](./santander)** | Santander Open Academy & Trilhas Tech | `Back-end`, `Fundamentos de Programação`, `Dados` |
-| 📁 **[freeCodeCamp](./freecodecamp)** | Certificações & Exercícios Práticos | `Python`, `SQL`, `Algoritmos e Estruturas de Dados` |
-| 📁 **[Harvard (CS50P)](./harvard-cs50p)** | CS50's Introduction to Programming with Python | `Python`, `Testes Unitários`, `Regex`, `OOP` |
+| 📁 **[freeCodeCamp](./freeCodeCamp)** | Certificações & Exercícios Práticos | `Python`, `SQL`, `Algoritmos e Estruturas de Dados` |
+| 📁 **[Harvard (CS50)](./harvard-cs50)** | CS50's Introduction to Programming with Python | `Python`, `Testes Unitários`, `Regex`, `OOP` |
 
 *(Novas pastas e trilhas são adicionadas continuamente conforme o avanço nos estudos).*
 
