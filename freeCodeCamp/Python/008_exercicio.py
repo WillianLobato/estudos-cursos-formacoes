@@ -350,6 +350,52 @@ email_user = clean_email[:at_pos]
 print(f"Email: {clean_email}")
 print(f"Username: {email_user}")
 
+
+"""
+Etapa 13
+O .capitalize()método retorna uma nova string com o primeiro caractere em maiúscula e todos os outros caracteres em minúscula. Ao contrário de `let` .title(), que coloca a primeira letra de cada palavra em maiúscula, .capitalize()`let` coloca apenas a primeira letra de toda a string em maiúscula.
+
+text = 'hello WORLD'
+
+print(text.title()) # Hello World
+print(text.capitalize()) # Hello world
+Crie uma variável job_titlee atribua a ela a string sOFTWARE ENGINEER. Em seguida, crie uma variável clean_titlee atribua a ela o resultado da chamada .capitalize()de job_title.
+
+Em seguida, imprima clean_titlede forma que a saída seja: Job title: Software engineer.
+"""
+email = "alice.johnson@company.com"
+print(f"Email: {email}")
+
+at_position = email.find("@")
+print(f"Position of @: {at_position}")
+
+username = email[:at_position]
+print(f"Username: {username}")
+
+has_at = "@" in email
+print(f"Has @ symbol: {has_at}")
+
+has_com = ".com" in email
+print(f"Has .com: {has_com}")
+
+messy_name = "  sARaH dAVis  "
+print(f"Original name: '{messy_name}'")
+
+clean_name = messy_name.strip().title()
+print(f"Cleaned name: '{clean_name}'")
+
+messy_email = "  SARAH.DAVIS@COMPANY.COM  "
+clean_email = messy_email.strip().lower()
+print(f"Original email: '{messy_email}'")
+print(f"Cleaned email: '{clean_email}'")
+
+name_badge = clean_name.upper()
+print(f"Name badge: {name_badge}")
+
+job_title = "sOFTWARE ENGINEER"
+clean_title = job_title.capitalize()
+print(f"Job title: {clean_title}")
+
 """
 Etapa 14
 O .replace(old, new)método substitui cada ocorrência da substring oldpor outra new. Você também pode encadeá-lo com outros métodos. Por exemplo:
@@ -910,3 +956,167 @@ dash_count = employee_code.count("-")
 
 print(f"Dots in email: {dot_count}")
 print(f"Dashes in code: {dash_count}")
+
+"""
+Etapa 22
+Você também pode verificar se uma string está em maiúsculas ou minúsculas usando alguns métodos fornecidos pelo Python.
+
+O .isupper()método retorna verdadeiro Truese a string tiver pelo menos uma letra e todas as suas letras forem maiúsculas. Caso contrário, retorna falso False. Caracteres que não sejam letras, como números e símbolos, são ignorados.
+
+Aqui está um exemplo:
+
+Código de exemplo
+print('EMP-001'.isupper()) # True
+print('Emp-001'.isupper()) # False
+print('emp-001'.isupper()) # False
+print('001'.isupper()) # False
+Crie uma variável chamada badge_is_uppere atribua a ela o resultado da chamada .isupper()em name_badge.
+
+Em seguida, imprima badge_is_upperde forma que a saída seja: Badge is uppercase: True.
+"""
+email = "alice.johnson@company.com"
+print(f"Email: {email}")
+
+at_position = email.find("@")
+print(f"Position of @: {at_position}")
+
+username = email[:at_position]
+print(f"Username: {username}")
+
+has_at = "@" in email
+print(f"Has @ symbol: {has_at}")
+
+has_com = ".com" in email
+print(f"Has .com: {has_com}")
+
+messy_name = "  sARaH dAVis  "
+print(f"Original name: '{messy_name}'")
+
+clean_name = messy_name.strip().title()
+print(f"Cleaned name: '{clean_name}'")
+
+messy_email = "  SARAH.DAVIS@COMPANY.COM  "
+clean_email = messy_email.strip().lower()
+print(f"Original email: '{messy_email}'")
+print(f"Cleaned email: '{clean_email}'")
+
+name_badge = clean_name.upper()
+print(f"Name badge: {name_badge}")
+
+job_title = "sOFTWARE ENGINEER"
+clean_title = job_title.capitalize()
+print(f"Job title: {clean_title}")
+
+at_pos = clean_email.find("@")
+email_user = clean_email[:at_pos]
+
+print(f"Email: {clean_email}")
+print(f"Username: {email_user}")
+
+display_name = email_user.replace(".", " ").title()
+print(f"Display name: {display_name}")
+
+phone = "123-456-7890"
+phone_clean = phone.replace("-", "")
+print(f"Phone with dashes: {phone}")
+print(f"Phone without dashes: {phone_clean}")
+
+full_address = "123 Main Street, Springfield, IL"
+address_parts = full_address.split(", ")
+print(f"Address parts: {address_parts}")
+
+rejoined = " | ".join(address_parts)
+print(f"Rejoined: {rejoined}")
+
+employee_code = "EMP-2024-SD"
+starts_with_emp = employee_code.startswith("EMP")
+ends_with_com = clean_email.endswith(".com")
+
+print(f"Code: {employee_code}")
+print(f"Starts with EMP: {starts_with_emp}")
+print(f"Clean email: {clean_email}")
+print(f"Ends with .com: {ends_with_com}")
+
+badge_is_upper = name_badge.isupper()
+print(f"Badge is uppercase: {badge_is_upper}")
+
+"""
+Etapa 23
+O .islower()método funciona da mesma forma para letras minúsculas. Ele retorna verdadeiro Truese a string tiver pelo menos uma letra e todas as suas letras forem minúsculas. Caso contrário, retorna falso False.
+
+Código de exemplo
+print('sarah.davis'.islower()) # True
+print('Sarah.Davis'.islower()) # False
+print('SARAH.DAVIS'.islower()) # False
+Crie uma variável chamada email_is_lowere atribua a ela o resultado da chamada .islower()em clean_email.
+
+Em seguida, imprima email_is_lowerde forma que a saída seja: Email is lowercase: True.
+"""
+email = "alice.johnson@company.com"
+print(f"Email: {email}")
+
+at_position = email.find("@")
+print(f"Position of @: {at_position}")
+
+username = email[:at_position]
+print(f"Username: {username}")
+
+has_at = "@" in email
+print(f"Has @ symbol: {has_at}")
+
+has_com = ".com" in email
+print(f"Has .com: {has_com}")
+
+messy_name = "  sARaH dAVis  "
+print(f"Original name: '{messy_name}'")
+
+clean_name = messy_name.strip().title()
+print(f"Cleaned name: '{clean_name}'")
+
+messy_email = "  SARAH.DAVIS@COMPANY.COM  "
+clean_email = messy_email.strip().lower()
+print(f"Original email: '{messy_email}'")
+print(f"Cleaned email: '{clean_email}'")
+
+name_badge = clean_name.upper()
+print(f"Name badge: {name_badge}")
+
+job_title = "sOFTWARE ENGINEER"
+clean_title = job_title.capitalize()
+print(f"Job title: {clean_title}")
+
+at_pos = clean_email.find("@")
+email_user = clean_email[:at_pos]
+
+print(f"Email: {clean_email}")
+print(f"Username: {email_user}")
+
+display_name = email_user.replace(".", " ").title()
+print(f"Display name: {display_name}")
+
+phone = "123-456-7890"
+phone_clean = phone.replace("-", "")
+print(f"Phone with dashes: {phone}")
+print(f"Phone without dashes: {phone_clean}")
+
+full_address = "123 Main Street, Springfield, IL"
+address_parts = full_address.split(", ")
+print(f"Address parts: {address_parts}")
+
+rejoined = " | ".join(address_parts)
+print(f"Rejoined: {rejoined}")
+
+employee_code = "EMP-2024-SD"
+starts_with_emp = employee_code.startswith("EMP")
+ends_with_com = clean_email.endswith(".com")
+
+print(f"Code: {employee_code}")
+print(f"Starts with EMP: {starts_with_emp}")
+print(f"Clean email: {clean_email}")
+print(f"Ends with .com: {ends_with_com}")
+
+badge_is_upper = name_badge.isupper()
+print(f"Badge is uppercase: {badge_is_upper}")
+
+email_is_lower = clean_email.islower()
+print(f"Email is lowercase: {email_is_lower}")
