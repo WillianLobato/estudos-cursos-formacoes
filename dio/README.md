@@ -21,7 +21,7 @@ Nesta pasta estão reunidos os exercícios, desafios de código e projetos desen
 
 | Desafio de Projeto | Tecnologias / Ferramentas | Descrição | Acesso |
 | :--- | :--- | :--- | :--- |
-| **Utilizando as Ferramentas do GitHub para Solucionar Algoritmos em Python** | `Python` · `GitHub Copilot` · `Git/GitHub` | Resolução de 6 desafios práticos em Python (concatenação, repetição de strings, operações matemáticas, par/ímpar, média de notas e palíndromos) utilizando IA como copiloto de desenvolvimento. | [📁 Ver projeto](./github-certification/) |
+| **Utilizando as Ferramentas do GitHub para Solucionar Algoritmos em Python** | `Python` · `GitHub Copilot` · `Git/GitHub` | Resolução de 6 desafios práticos em Python (concatenação, repetição de strings, operações matemáticas, par/ímpar, média de notas e palíndromos) utilizando IA como copiloto de desenvolvimento. | [📁 Ver projeto](./Formacao_Github_Certification/) |
 
 ---
 [⬅️ Voltar para o início](../README.md)
