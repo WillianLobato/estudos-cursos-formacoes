@@ -10,10 +10,12 @@ O que aprenderemos?
 > Utilização eficiente do Github Copilot
 """
 
-print("Hello World!")
-print("Hello World!")
-print("Hello World!")
-print("Hello World!")
-print("Hello World!")
-print("Hello World!")
-print("Hello World!")
+# 1. Recebe os dados do usuário (input sempre retorna uma string por padrão)
+dado_1 = input("Digite o primeiro dado: ").strip()
+dado_2 = input("Digite o segundo dado: ").strip()
+
+# 2. Concatena os dados em uma única string com um espaço entre eles
+resultado = dado_1 + " " + dado_2
+
+# 3. Exibe o resultado final
+print("Resultado concatenado:", resultado)
