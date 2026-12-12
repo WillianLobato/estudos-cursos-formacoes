@@ -336,3 +336,87 @@ Em seguida, você criará uma função que verifica se um ovo está disponível 
 
 passPor enquanto, use a palavra-chave dentro do corpo do texto.
 """
+available_eggs = 1
+available_flour = 2
+available_sugar = 3
+
+
+def check_kitchen_stock():
+    total_items = available_eggs + available_flour + available_sugar
+    print(f"The kitchen has {total_items} total items:")
+    print(f"- {available_eggs} eggs")
+    print(f"- {available_flour} flour")
+    print(f"- {available_sugar} sugar")
+
+
+check_kitchen_stock()
+
+
+def use_eggs(available_eggs, eggs_to_use):
+    if eggs_to_use > available_eggs:
+        print("The kitchen does not have enough eggs.")
+        return available_eggs
+
+    print(f"{eggs_to_use} egg(s) used out of {available_eggs} available.")
+    return available_eggs - eggs_to_use
+
+
+use_eggs(available_eggs, 1)
+print(available_eggs)
+
+
+def make_fried_egg(available_eggs):
+    pass
+
+
+"""
+Etapa 13
+Antes de preparar um ovo frito, você precisa verificar se tem todos os ingredientes necessários. Para isso, compare a quantidade de ovos que você tem com a quantidade indicada na receita.
+
+Dentro da sua make_fried_eggfunção, substitua a passpalavra-chave por uma variável chamada has_enough_eggs. Atribua a ela o resultado da verificação se available_eggsé maior ou igual a 1.
+"""
+available_eggs = 1
+available_flour = 2
+available_sugar = 3
+
+
+def check_kitchen_stock():
+    total_items = available_eggs + available_flour + available_sugar
+    print(f"The kitchen has {total_items} total items:")
+    print(f"- {available_eggs} eggs")
+    print(f"- {available_flour} flour")
+    print(f"- {available_sugar} sugar")
+
+
+check_kitchen_stock()
+
+
+def use_eggs(available_eggs, eggs_to_use):
+    if eggs_to_use > available_eggs:
+        print("The kitchen does not have enough eggs.")
+        return available_eggs
+
+    print(f"{eggs_to_use} egg(s) used out of {available_eggs} available.")
+    return available_eggs - eggs_to_use
+
+
+use_eggs(available_eggs, 1)
+print(available_eggs)
+
+
+def make_fried_egg(available_eggs):
+    has_enough_eggs = available_eggs >= 1
+
+
+"""
+Etapa 14
+A chamada anterior use_eggsretornou o número restante de ovos, mas você não atribuiu esse resultado a uma variável. Desta vez, você usará o valor retornado para atualizar a contagem local de ovos em make_fried_egg.
+
+Para atualizar efetivamente seu estoque, você precisa capturar o valor retornado, atribuindo-o a uma variável.
+
+Dentro da sua make_fried_eggfunção, use uma if/elseinstrução para verificar a has_enough_eggsvariável.
+
+Se has_enough_eggsfor True, reatribua sua available_eggsvariável ao resultado de use_eggs(available_eggs, 1)e imprima a mensagem Made a fried egg. Yummy!.
+
+Caso contrário, dentro de um elsebloco, imprima a mensagem Could not make a fried egg. Not enough eggs!.
+"""
