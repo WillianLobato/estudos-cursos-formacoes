@@ -420,3 +420,4 @@ Se has_enough_eggsfor True, reatribua sua available_eggsvariável ao resultado d
 
 Caso contrário, dentro de um elsebloco, imprima a mensagem Could not make a fried egg. Not enough eggs!.
 """
+
